@@ -1,0 +1,52 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          export KP_CHROME="$(command -v google-chrome || command -v chromium || true)"
+          python3 build/build.py
+      - name: Check internal anchors
+        run: python3 scripts/check_anchors.py dist/kaamchor-protocol.html
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp dist/kaamchor-protocol.html _site/index.html
+          cp dist/kaamchor-protocol-poster.html _site/poster.html
+          cp dist/kaamchor-protocol.pdf _site/kaamchor-protocol.pdf
+          cp dist/kaamchor-protocol-poster.pdf _site/kaamchor-protocol-poster.pdf
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

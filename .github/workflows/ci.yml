@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build HTML, PDF and poster
+        run: |
+          export KP_CHROME="$(command -v google-chrome || command -v chromium || true)"
+          python3 build/build.py
+      - name: Check every output exists
+        run: |
+          for f in kaamchor-protocol.html kaamchor-protocol.pdf \
+                   kaamchor-protocol-poster.html kaamchor-protocol-poster.pdf; do
+            test -s "dist/$f" || { echo "missing dist/$f"; exit 1; }
+          done
+      - name: Check internal anchors
+        run: python3 scripts/check_anchors.py dist/kaamchor-protocol.html dist/kaamchor-protocol-poster.html
+      - name: Validate CITATION.cff
+        run: |
+          python3 -m pip install --quiet cffconvert
+          cffconvert --validate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kaamchor-protocol
+          path: dist/

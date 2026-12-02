@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-labelledby="kp-paths-title">
+<title id="kp-paths-title">Two paths: every domain has a primary path that degrades to a fallback path</title>
+<style>
+.kp-box{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:1.2}
+.kp-fb{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 3}
+.kp-arrow{fill:none;stroke:#8a5a1c;stroke-width:1.5;stroke-dasharray:5 3}
+.kp-t{fill:currentColor;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.kp-ex{fill-opacity:.68;font-style:italic}
+.kp-acc{fill:#8a5a1c}
+@media screen and (prefers-color-scheme:dark){
+svg:root{color:#e8e5dd;background:#161614}
+.kp-arrow{stroke:#d9a55b}
+.kp-acc{fill:#d9a55b}
+}
+</style>
+<defs>
+<marker id="kp-paths-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path class="kp-acc" d="M0 0L10 5L0 10z"/>
+</marker>
+</defs>
+<g class="kp-t" font-size="11" font-weight="600" letter-spacing="1.2">
+<text x="24" y="28" fill-opacity=".7">DOMAIN</text>
+<text x="265" y="28" text-anchor="middle" fill-opacity=".7">PRIMARY PATH</text>
+<text x="590" y="28" text-anchor="middle" fill-opacity=".7">FALLBACK PATH</text>
+</g>
+<g id="kp-paths-rows">
+<rect class="kp-box" x="160" y="44" width="210" height="58" rx="4"/>
+<rect class="kp-box kp-fb" x="485" y="44" width="210" height="58" rx="4"/>
+<path class="kp-arrow" d="M374 73H481" marker-end="url(#kp-paths-head)"/>
+<rect class="kp-box" x="160" y="120" width="210" height="58" rx="4"/>
+<rect class="kp-box kp-fb" x="485" y="120" width="210" height="58" rx="4"/>
+<path class="kp-arrow" d="M374 149H481" marker-end="url(#kp-paths-head)"/>
+<rect class="kp-box" x="160" y="196" width="210" height="58" rx="4"/>
+<rect class="kp-box kp-fb" x="485" y="196" width="210" height="58" rx="4"/>
+<path class="kp-arrow" d="M374 225H481" marker-end="url(#kp-paths-head)"/>
+<rect class="kp-box" x="160" y="272" width="210" height="58" rx="4"/>
+<rect class="kp-box kp-fb" x="485" y="272" width="210" height="58" rx="4"/>
+<path class="kp-arrow" d="M374 301H481" marker-end="url(#kp-paths-head)"/>
+</g>
+<g class="kp-t" font-size="16" font-weight="600">
+<text x="24" y="79">Networks</text>
+<text x="24" y="155">Data</text>
+<text x="24" y="231">Intelligence</text>
+<text x="24" y="307">Interfaces</text>
+</g>
+<g class="kp-t kp-acc" font-size="11.5" font-style="italic" text-anchor="middle">
+<text x="427" y="66">degrades to</text>
+<text x="427" y="142">degrades to</text>
+<text x="427" y="218">degrades to</text>
+<text x="427" y="294">degrades to</text>
+</g>
+<g class="kp-t kp-ex" font-size="14" text-anchor="middle">
+<text x="265" y="78">e.g. Internet</text>
+<text x="590" y="78">e.g. Local mesh / intranet</text>
+<text x="265" y="154">e.g. Shared store</text>
+<text x="590" y="154">e.g. Device-local copy</text>
+<text x="265" y="230">e.g. Cloud model</text>
+<text x="590" y="230">e.g. On-prem model</text>
+<text x="265" y="306">e.g. Messaging app</text>
+<text x="590" y="306">e.g. Mesh client / SMS</text>
+</g>
+</svg>

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you cite the Kaamchor Protocol, please cite it as below and name the version you read."
+title: "The Kaamchor Protocol"
+abstract: >-
+  A framework for integrating networks, data, intelligence and interfaces into an
+  Organization's everyday work, at any size and any budget. Three layers: a Constitution
+  (principles and bright lines), a Doctrine (domains, seams, tiers, requirements,
+  conformance) and Playbooks.
+authors:
+  - name: "The partners of Kaamchor"
+    website: "https://bekaamchor.com"
+version: "1.0"
+date-released: "2026-11-08"
+url: "https://bekaamchor.com/protocol"
+repository-code: "https://github.com/Kaamchor-Solutions/protocol"
+license: CC-BY-4.0
+keywords:
+  - systems integration
+  - data custody
+  - graceful degradation
+  - AI deployment
+  - framework
